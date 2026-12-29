@@ -165,6 +165,26 @@ Typical outputs include:
 
 `session.json` includes final recommendations, posterior summaries, information-gain histories, and automatic-evaluation metrics when available.
 
+### Share the settings of one favorite
+
+To compare favorites across studies, the optional example below extracts one
+selection from `favorite_signal.json` or a standalone recorder file. It writes
+a validated [SSTIM](https://w3id.org/sstim) Turtle file with the requested pulse
+rate, duty fraction, duration and left/right motor gains. The rate is the
+rhythm of the pulses. The physical motor frequencies are unknown.
+
+```sh
+python -m pip install sstim==0.5.1
+python examples/favorite.py favorite_signal.json favorite.ttl --index 1 --base https://example.org/haptics/favorite-1/
+```
+
+Use Python 3.10+ and a unique, non-identifying URL per favorite. The index is
+one-based, in save order. Only the six numeric `signal` fields are read into
+the description. It omits timestamps, slider history and file paths.
+Review consent before sharing any preference. These settings precede the
+recorder's minimum-gap and final-pulse rules and cannot establish actual
+motor output.
+
 ## Citation
 
 If you use this code in academic work, please cite:
